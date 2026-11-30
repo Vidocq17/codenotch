@@ -1464,7 +1464,8 @@ final class NotchViewModel: ObservableObject {
                 localLedgerRows: snapshot.localLedgerRowCount,
                 compactRowCount: snapshot.compactRowCount,
                 showsDeepSeekPricing: deepSeekPricingEnabled,
-                costRows: costRows(for: snapshot))
+                costRows: costRows(for: snapshot),
+                systemCPUDetail: snapshot.id == SystemMetric.cpu.providerID)
         }.max() ?? 0
     }
 

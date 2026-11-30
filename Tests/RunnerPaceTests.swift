@@ -1,4 +1,5 @@
 import XCTest
+@testable import Codenotch
 
 /// The runner's stride follows the CPU: a calmer machine, a quicker figure; a
 /// busier one, a slower figure.

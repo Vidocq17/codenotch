@@ -1,4 +1,5 @@
 import XCTest
+@testable import Codenotch
 
 /// The arithmetic behind the CPU, storage and network readings. The kernel
 /// calls themselves are exercised by running the app, not here.

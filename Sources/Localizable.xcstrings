@@ -1,6 +1,46 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Cores": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cœurs"
+          }
+        }
+      }
+    },
+    "performance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "performance"
+          }
+        }
+      }
+    },
+    "efficiency": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "efficacité"
+          }
+        }
+      }
+    },
+    "Top processes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processus les plus gourmands"
+          }
+        }
+      }
+    },
     "Qoder reported no credit allowance": {
       "extractionState": "manual",
       "localizations": {
