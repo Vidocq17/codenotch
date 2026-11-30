@@ -1312,6 +1312,9 @@ struct ProviderDetailContent: View {
                                   showsRemaining: showsRemaining,
                                   headerAccessory: headerAccessory)
             if showsExtendedDetail {
+                if snapshot.id == SystemMetric.cpu.providerID {
+                    SystemCPUDetail()
+                }
                 if let resetCredits = snapshot.availableResetCredits(at: now) {
                     UsageResetCreditsSection(credits: resetCredits, now: now)
                 }
@@ -1401,6 +1404,7 @@ struct TooltipCard: View {
             compactRowCount: snapshot.compactRowCount,
             showsDeepSeekPricing: deepSeekPricingEnabled,
             costRows: costRows,
+            systemCPUDetail: snapshot.id == SystemMetric.cpu.providerID,
             typographyScale: typographyScale
         )
     }

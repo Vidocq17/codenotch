@@ -268,6 +268,22 @@ enum NotchLayout {
     }
     static let cardBodyLineHeight: CGFloat = cardBodyLineHeight(scale: 1.0)
 
+    /// The core bars: two text lines tall, so a bar of a few percent still shows.
+    static func cpuCoreStripHeight(scale: CGFloat = 1.0) -> CGFloat {
+        2 * cardBodyLineHeight(scale: scale)
+    }
+
+    /// `SystemCPUDetail`: a cores title, the bar strip, a processes title and one
+    /// line per process. Must match what that view lays out.
+    static func systemCPUDetailHeight(scale: CGFloat = 1.0) -> CGFloat {
+        let bodyLine = cardBodyLineHeight(scale: scale)
+        let rows = CGFloat(SystemProcessSampler.processCount)
+        return headerToBlock + bodyLine                       // cores title
+            + sessionRowGap + cpuCoreStripHeight(scale: scale)
+            + blockSpacing + bodyLine                         // processes title
+            + sessionRowGap + rows * bodyLine + (rows - 1) * sessionRowGap
+    }
+
     /// How wide a line of body text is inside the card.
     static var cardTextWidth: CGFloat { cardWidth - 2 * cardPadding }
 
@@ -452,6 +468,7 @@ enum NotchLayout {
                            compactRowCount: Int = 0,
                            showsDeepSeekPricing: Bool = true,
                            costRows: Int = 0,
+                           systemCPUDetail: Bool = false,
                            typographyScale: CGFloat = 1.0) -> CGFloat {
         let bodyLine = cardBodyLineHeight(scale: typographyScale)
         let titleLine = cardTitleLineHeight(scale: typographyScale)
@@ -520,6 +537,10 @@ enum NotchLayout {
 
         height += usageDetailHeight(usageDetailGroupCount,
                                     showsPricing: showsDeepSeekPricing)
+
+        if systemCPUDetail {
+            height += systemCPUDetailHeight(scale: typographyScale)
+        }
 
         if hasTokenUsage {
             height += codexUsageTop + hairline + blockSpacing
